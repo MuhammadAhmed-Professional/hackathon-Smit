@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="./output.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Social-media-app</title>
+</head>
+<body id="lightDark" class="bg-gray-50">
+
+  <!-- HEADER -->
+  <header class="flex items-center h-16 lg:h-20 shadow-sm px-4 bg-white sticky top-0 z-50">
+    <div class="flex justify-between items-center w-full max-w-5xl mx-auto">
+      <h1 class="text-xl font-bold text-[#25A4AD] md:text-2xl">SocialApp</h1>
+
+      <nav class="hidden md:flex gap-8 text-sm md:text-lg">
+        <a class="hover:text-[#25A4AD]" href="#">Home</a>
+        <a class="hover:text-[#25A4AD]" href="#">Friends</a>
+        <a class="hover:text-[#25A4AD]" href="#">Posts</a>
+        <a class="hover:text-[#25A4AD]" href="#">Settings</a>
+      </nav>
+
+      <div class="hidden md:flex gap-4">
+        <img onclick="menu()" src="./images/profilePic.jpeg" class="w-12 lg:w-16 rounded-full" alt="profilePic">
+      </div>
+
+      <img onclick="menu()" class="h-6 md:hidden" src="./images/menu-icon.svg" alt="menu icon">
+      
+    </div>
+  </header>
+
+
+  <!-- CREATE POST -->
+  <section class="flex justify-center mt-8">
+    <div class="w-11/12 max-w-5xl bg-white border border-gray-200 rounded-xl p-4 shadow-sm mx-auto">
+      <div class="flex justify-between items-center">
+          <h3 class="text-lg font-semibold">Create a Post</h3>
+
+          <div id="openPostBox" class="h-12 w-12 bg-gray-300 rounded-full flex items-center justify-center cursor-pointer hover:bg-gray-400 transition">
+            <img src="./images/plus.svg" alt="open" class="h-5">
+          </div>
+      </div>
+
+      <div id="postBox" class="hidden opacity-0 transition-all duration-300 mt-3">
+        <input id="postInput"
+               type="text"
+               placeholder="What's on your mind?"
+               class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#25A4AD]" />
+
+        <div class="flex items-center gap-3 mt-3">
+          <button id="addImageBtn" class="text-sm px-4 py-2 rounded-lg bg-gray-100 hover:bg-gray-200">Add Image</button>
+          <button id="postBtn" class="text-sm px-4 py-2 bg-[#25A4AD] text-white rounded-lg hover:bg-[#208d96]">Post</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- HIGHLIGHTED POSTS -->
+  <section class="flex justify-center mt-10">
+    <div class="w-11/12 max-w-5xl mx-auto">
+      <h2 class="text-lg font-semibold mb-3">Highlighted Posts</h2>
+
+      <div class="flex gap-4 overflow-x-auto pb-3 -mx-1">
+        <div class="min-w-[220px] bg-white border border-gray-200 rounded-xl p-3 shadow-sm mx-1">
+          <img class="w-fit bg-cover min-h-[180px]" src="./images/highlighted.jpg" alt="post-photo">
+          <p class="mt-2 text-sm font-medium">have been working hard recently!...</p>
+        </div>
+
+        <div class="min-w-[220px] bg-white border border-gray-200 rounded-xl p-3 shadow-sm mx-1">
+          <img class="w-fit bg-cover min-h-[180px]" src="./images/highlighted2.jpg" alt="post-photo">
+          <p class="mt-2 text-sm font-medium">winters will be arriving shortly here...</p>
+        </div>
+
+        <div class="min-w-[220px] bg-white border border-gray-200 rounded-xl p-3 shadow-sm mx-1">
+          <img class="w-fit bg-cover min-h-[180px]" src="./images/highlighted3.jpg" alt="post-photo">
+          <p class="mt-2 text-sm font-medium">hey i did something very smart recently...</p>
+        </div>
+
+        <div class="min-w-[220px] bg-white border border-gray-200 rounded-xl p-3 shadow-sm mx-1">
+          <img class="w-fit bg-cover min-h-[180px]" src="./images/highlighted4.jpg" alt="post-photo">
+          <p class="mt-2 text-sm font-medium">coding has gotten difficult and Ai is here...</p>
+        </div>
+      </div> 
+    </div>
+  </section>
+
+
+  <!-- YOUR POSTS -->
+  <section class="flex justify-center mt-10">
+    <div class="w-11/12 max-w-5xl mx-auto">
+      <h2 class="text-lg font-semibold mb-4">Your Posts</h2>
+
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+        <input id="yourPostSearch" type="text" placeholder="Search your posts..."
+               class="w-full sm:w-1/2 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#25A4AD]" />
+
+        <select id="yourPostSort"
+                class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#25A4AD]">
+          <option value="latest">Latest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="liked">Most Liked</option>
+        </select>
+      </div>
+
+      <div id="feed" class="space-y-4"></div>
+    </div>
+  </section>
+
+  <!-- PUBLIC FEED -->
+  <section class="flex justify-center mt-10">
+    <div class="w-11/12 max-w-5xl mx-auto">
+
+      <h2 class="text-lg font-semibold mb-4">Your Feed</h2>
+
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+        <input id="feedSearch" type="text" placeholder="Search feed..."
+               class="w-full sm:w-1/2 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#25A4AD]" />
+
+        <select id="feedSort" class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#25A4AD]">
+          <option value="latest">Latest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="liked">Most Liked</option>
+        </select>
+      </div>
+
+      <div id="publicFeed" class="space-y-4">
+
+        <!-- DUMMY POST 1 -->
+        <article id="feedPost1" data-date="2025-01-12T16:20:00" data-likes="5"
+                 class="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
+          <p class="text-sm text-gray-500">Posted by: Ali — Jan 12, 2025 • 4:20 PM</p>
+          <p class="mt-3 text-gray-800 text-sm">Just learned TypeScript today 🎉 Loving how clean and strict it feels!</p>
+          <img src="./images/post1.jpg" class="mt-3 rounded-lg w-full max-w-96 object-cover" />
+          <div class="flex justify-between items-center mt-4">
+            <div class="flex items-center gap-3">
+              <button class="text-xl hover:scale-110 transition" onclick="likeFeedPost('feedPost1', this)">🤍</button>
+              <span class="text-sm text-gray-600 likeCount">5</span>
+            </div>
+            <button onclick="removeFeedPost('feedPost1')" class="text-sm text-red-500 hover:underline">Not Recommend</button>
+          </div>
+        </article>
+
+        <!-- DUMMY POST 2 -->
+        <article id="feedPost2" data-date="2025-01-11T20:45:00" data-likes="12"
+                 class="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
+          <p class="text-sm text-gray-500">Posted by: Sarah — Jan 11, 2025 • 8:45 PM</p>
+          <p class="mt-3 text-gray-800 text-sm">Night drive + lofi music = perfection ✨</p>
+          <img src="./images/post2.jpg" class="mt-3 rounded-lg w-full max-w-96 object-cover" />
+          <div class="flex justify-between items-center mt-4">
+            <div class="flex items-center gap-3">
+              <button class="text-xl hover:scale-110 transition" onclick="likeFeedPost('feedPost2', this)">🤍</button>
+              <span class="text-sm text-gray-600 likeCount">12</span>
+            </div>
+            <button onclick="removeFeedPost('feedPost2')" class="text-sm text-red-500 hover:underline">Not Recommend</button>
+          </div>
+        </article>
+
+        <!-- DUMMY POST 3 -->
+        <article id="feedPost3" data-date="2025-01-10T14:15:00" data-likes="20"
+                 class="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
+          <p class="text-sm text-gray-500">Posted by: Hassan — Jan 10, 2025 • 2:15 PM</p>
+          <p class="mt-3 text-gray-800 text-sm">Started going gym again! Feeling amazing already 💪🔥</p>
+          <img src="./images/post3.jpg" class="mt-3 rounded-lg w-full max-w-96 object-cover" />
+          <div class="flex justify-between items-center mt-4">
+            <div class="flex items-center gap-3">
+              <button class="text-xl hover:scale-110 transition" onclick="likeFeedPost('feedPost3', this)">🤍</button>
+              <span class="text-sm text-gray-600 likeCount">20</span>
+            </div>
+            <button onclick="removeFeedPost('feedPost3')" class="text-sm text-red-500 hover:underline">Not Recommend</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+<footer class="mt-16 bg-white border-t border-gray-200">
+  <div class="max-w-5xl mx-auto px-6 py-10">
+
+    <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-6">
+
+      <h1 class="text-xl font-bold text-[#25A4AD]">SocialApp</h1>
+      <nav class="flex flex-wrap gap-5 text-sm text-gray-600">
+        <a href="#" class="hover:text-[#25A4AD]">Home</a>
+        <a href="#" class="hover:text-[#25A4AD]">Friends</a>
+        <a href="#" class="hover:text-[#25A4AD]">Posts</a>
+        <a href="#" class="hover:text-[#25A4AD]">Settings</a>
+      </nav>
+
+    </div>
+
+
+    <div class="border-t mt-6"></div>
+
+    <div class="flex flex-col md:flex-row justify-between items-center mt-6 text-sm text-gray-500">
+
+      <p>© 2025 SocialApp. All rights reserved.</p>
+
+      <div class="flex gap-4 mt-3 md:mt-0">
+        <a href="#" class="hover:text-[#25A4AD]">Privacy</a>
+        <a href="#" class="hover:text-[#25A4AD]">Terms</a>
+        <a href="#" class="hover:text-[#25A4AD]">Support</a>
+      </div>
+
+    </div>
+
+  </div>
+</footer>
+
+
+
+<!-- EDIT MODAL -->
+<div id="editModal" class="fixed inset-0 bg-white/6 backdrop-blur-md hidden justify-center items-center z-50">
+    <div class="bg-white w-11/12 max-w-sm rounded-xl p-5 shadow-xl">
+      <h2 class="text-lg font-semibold mb-3">Edit Post</h2>
+
+      <textarea id="editText" class="w-full border border-gray-300 rounded-lg p-2 text-sm"></textarea>
+
+      <input id="editImg" type="text" placeholder="Image URL (optional)" class="w-full mt-3 border border-gray-300 rounded-lg p-2 text-sm" />
+
+      <div class="flex justify-end gap-3 mt-4">
+        <button onclick="closeEdit()" class="text-sm px-4 py-2 bg-gray-200 rounded-lg">Cancel</button>
+        <button onclick="saveEdit()" class="text-sm px-4 py-2 bg-[#25A4AD] text-white rounded-lg">Save</button>
+      </div>
+    </div>
+</div>
+
+<!-- mobile menu -->
+  <section id="menu-bar" class="w-full bg-white opacity-90 fixed top-12 h-svh z-50 hidden lg:top-20">
+    <div class="flex justify-center text-center">
+        <ul onclick="menu()" class="flex flex-col text-black gap-6 mt-5">
+          <li class="active:underline focus:text-[#25A4AD] active::scale-105 opacity-100 font-bold lg:hidden"><a href="#">Home</a></li>
+          <li class="active:underline focus:text-[#25A4AD] active::scale-105 opacity-100 font-bold lg:hidden"><a href="#">Friends</a></li>
+          <li class="active:underline focus:text-[#25A4AD] active::scale-105 opacity-100 font-bold lg:hidden"><a href="#">posts</a></li>
+          <li class="active:underline focus:text-[#25A4AD] active::scale-105 opacity-100 font-bold lg:hidden"><a href="#">settings</a></li>
+          <li class="active:underline focus:text-[#25A4AD] active::scale-105 opacity-100 font-bold"><a href="./register.html">Logout</a></li>
+          <li><button class="bg-black py-4 px-8 text-white rounded-2xl" onclick="lightDark()">Light and Dark Mode</button></li>
+          
+        </ul>
+      </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

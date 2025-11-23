@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Signup</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.35s ease-in-out;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex justify-center items-center px-5 bg-gradient-to-br from-[#2bb7c4] to-[#17848c]">
+
+  <div class="w-full max-w-sm bg-white p-8 rounded-2xl shadow-xl fade-in">
+
+    <div class="flex border border-gray-300 rounded-xl overflow-hidden mb-6">
+      <button id="loginTab"
+              onclick="showLogin()"
+              class="flex-1 py-3 text-center font-medium bg-[#25A4AD] text-white transition">
+        Login
+      </button>
+
+      <button id="signupTab"
+              onclick="showSignup()"
+              class="flex-1 py-3 text-center font-medium bg-gray-200 text-gray-600 transition">
+        Signup
+      </button>
+    </div>
+
+    <!-- Login Form -->
+    <div id="loginForm">
+      <h2 class="text-center text-2xl font-semibold text-[#0f4561] mb-4">Login</h2>
+
+      <input id="loginEmail"
+             type="email"
+             placeholder="Email"
+             class="w-full mb-3 px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#25A4AD] outline-none" />
+
+      <input id="loginPassword"
+             type="password"
+             placeholder="Password"
+             class="w-full mb-4 px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#25A4AD] outline-none" />
+
+      <button onclick="login()"
+              class="w-full bg-[#25A4AD] text-white py-3 rounded-xl font-semibold hover:bg-[#1f8b93] transition">
+        Login
+      </button>
+    </div>
+
+    <!-- Signup Form -->
+    <div id="signupForm" class="hidden">
+      <h2 class="text-center text-2xl font-semibold text-[#0f4561] mb-4">Signup</h2>
+
+      <input id="signupName"
+             type="text"
+             placeholder="Full Name"
+             class="w-full mb-3 px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#25A4AD] outline-none" />
+
+      <input id="signupEmail"
+             type="email"
+             placeholder="Email"
+             class="w-full mb-3 px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#25A4AD] outline-none" />
+
+      <input id="signupPassword"
+             type="password"
+             placeholder="Password"
+             class="w-full mb-4 px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#25A4AD] outline-none" />
+
+      <button onclick="signup()"
+              class="w-full bg-[#25A4AD] text-white py-3 rounded-xl font-semibold hover:bg-[#1f8b93] transition">
+        Create Account
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    function showSignup() {
+      document.getElementById("signupForm").classList.remove("hidden");
+      document.getElementById("loginForm").classList.add("hidden");
+
+      document.getElementById("signupTab").classList.add("bg-[#25A4AD]", "text-white");
+      document.getElementById("signupTab").classList.remove("bg-gray-200", "text-gray-600");
+
+      document.getElementById("loginTab").classList.add("bg-gray-200", "text-gray-600");
+      document.getElementById("loginTab").classList.remove("bg-[#25A4AD]", "text-white");
+    }
+
+    function showLogin() {
+      document.getElementById("signupForm").classList.add("hidden");
+      document.getElementById("loginForm").classList.remove("hidden");
+
+      document.getElementById("loginTab").classList.add("bg-[#25A4AD]", "text-white");
+      document.getElementById("loginTab").classList.remove("bg-gray-200", "text-gray-600");
+
+      document.getElementById("signupTab").classList.add("bg-gray-200", "text-gray-600");
+      document.getElementById("signupTab").classList.remove("bg-[#25A4AD]", "text-white");
+    }
+
+    /* Signup */
+    function signup() {
+      let name = document.getElementById("signupName").value.trim();
+      let email = document.getElementById("signupEmail").value.trim();
+      let password = document.getElementById("signupPassword").value.trim();
+
+      if (!name || !email || !password)
+        return alert("Please fill all fields!");
+
+      let user = { name, email, password };
+      localStorage.setItem("user", JSON.stringify(user));
+
+      alert("Account created! Now login.");
+      showLogin();
+    }
+
+    /* Login */
+    function login() {
+      let email = document.getElementById("loginEmail").value.trim();
+      let password = document.getElementById("loginPassword").value.trim();
+      let savedUser = JSON.parse(localStorage.getItem("user"));
+
+      if (!savedUser) return alert("No account found. Signup first!");
+
+      if (email === savedUser.email && password === savedUser.password) {
+        localStorage.setItem("loggedInUser", JSON.stringify(savedUser));
+
+        // UPDATED REDIRECT
+        window.location.href = "./index.html";
+      } else {
+        alert("Incorrect email or password!");
+      }
+    }
+  </script>
+
+</body>
+</html>

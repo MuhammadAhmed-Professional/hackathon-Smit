@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-fade-left: fade-left 0.4s ease-out forwards;
+
+  @keyframes fade-left {
+    0% {
+      transform: translateX(1024px);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+}
+
+@theme {
+  --animate-fade-right: fade-right 0.4s ease-out forwards;
+
+  @keyframes fade-right {
+    0% {
+      transform: translateX(-1024px);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+}
